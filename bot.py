@@ -162,7 +162,7 @@ async def cmd_help(message: Message):
         "⚙️ **Служебные команды:**\n"
         "/status — Состояние подключенных навыков и нейросети"
     )
-    await message.answer(text, parse_mode=ParseMode.MARKDOWN)
+    await message.answer(text)
 
 @dp.message(Command("status"))
 async def cmd_status(message: Message):
