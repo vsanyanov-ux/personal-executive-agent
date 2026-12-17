@@ -13,6 +13,7 @@ from core.config import (
     AITUNNEL_MODEL,
     ALLOWED_TELEGRAM_USER_IDS,
 )
+from aiogram.types import BotCommand
 from core.logger import logger
 from skills.voice_analyzer import transcribe_voice, analyze_transcript
 from skills.calendar import (
@@ -327,11 +328,25 @@ async def handle_text(message: Message):
         logger.error(f"Error analyzing text: {e}", exc_info=True)
         await status_msg.edit_text(f"❌ Ошибка анализа текста: {str(e)[:1000]}")
 
+async def set_bot_commands():
+    """Регистрирует команды бота в Telegram, чтобы они отображались в меню /."""
+    commands = [
+        BotCommand(command="start", description="Запустить бота и краткая справка"),
+        BotCommand(command="help", description="Как работать с ассистентом"),
+        BotCommand(command="status", description="Статус навыков и нейросети"),
+        BotCommand(command="calendar", description="Расписание на сегодня и завтра"),
+        BotCommand(command="add_event", description="Добавить событие в календарь"),
+    ]
+    await bot.set_my_commands(commands)
+    logger.info("Bot commands registered in Telegram menu")
+
+
 async def main():
     if not bot:
         logger.error("Bot instance not initialized! Set TELEGRAM_BOT_TOKEN in .env.")
         return
     await bot.delete_webhook(drop_pending_updates=True)
+    await set_bot_commands()
     logger.info("Starting Personal Executive Agent Telegram Bot polling...")
     await dp.start_polling(bot)
 
