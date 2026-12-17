@@ -1,0 +1,22 @@
+services:
+  executive-bot:
+    build: .
+    container_name: executive-agent-bot
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    extra_hosts:
+      - "api.telegram.org:149.154.167.220"
+    env_file:
+      - .env
+    volumes:
+      - ./downloads:/app/downloads
+      - ./bot.py:/app/bot.py
+      - ./core:/app/core
+      - ./skills:/app/skills
+      - ./google_calendar_token.json:/app/google_calendar_token.json
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
